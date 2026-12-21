@@ -1,7 +1,10 @@
-import os
+from pathlib import Path
 
-LINE = "The Wi-Fi died, and suddenly everyone in the house remembered they have legs, books, and each other."
+ENTRY = (
+    "The Wi-Fi died, and my family finally met the mysterious "
+    "people who have been living in our house all along."
+)
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE)
+output_dir = Path("/output")
+output_dir.mkdir(parents=True, exist_ok=True)
+(output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
